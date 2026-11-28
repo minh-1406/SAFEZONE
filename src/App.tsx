@@ -28,7 +28,7 @@ export default function App() {
   const [initialTrackingCode, setInitialTrackingCode] = useState<string>("");
   const [showSecurityModal, setShowSecurityModal] = useState(false);
   const [isPinLocked, setIsPinLocked] = useState(false);
-  const [handbookSection, setHandbookSection] = useState<number>(0);
+  const [handbookSection, setHandbookSection] = useState<number>(2);
 
   const handleNavigateToHandbookSection = (secId: number) => {
     setHandbookSection(secId);
@@ -186,32 +186,29 @@ export default function App() {
     <div className="min-h-screen bg-gradient-to-br from-indigo-50/40 via-white to-sky-50/40 flex flex-col font-sans pb-16 md:pb-0" id="safe_school_root">
       
       {/* Global Top Navigation Bar */}
-      <header className="sticky top-0 z-50 bg-white border-b border-slate-100 shadow-sm shadow-indigo-100/30 shrink-0" id="global_header_bar">
+      <header className="sticky top-0 z-50 bg-white border-b border-slate-200/80 shrink-0" id="global_header_bar">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            {/* Logo and Slogan */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0 mr-2 md:mr-4 lg:mr-6 py-2">
-              <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center shrink-0">
-                <img src="/logo-universal.png?v=2" alt="SafeZone Logo" className="h-full w-full drop-shadow-md hover:scale-105 transition-transform" />
-              </div>
-              <div>
-                <h1 className="text-[17px] sm:text-[19px] font-black tracking-tight text-slate-800 uppercase flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5 whitespace-nowrap">
-                  <span>SafeZone</span>
-                  <img src="/logo-universal.png?v=2" alt="SafeZone Logo" className="h-6 w-6" />
-                  <span className="text-[11px] sm:text-[13px] font-bold bg-rose-50 text-rose-600 border border-rose-200/50 px-1.5 py-0.5 rounded-full lowercase w-fit">học đường sạch</span>
-                </h1>
-                <p className="text-[13px] sm:text-[15px] text-slate-550 font-semibold tracking-wide hidden sm:block whitespace-nowrap">Lá Chắn Học Đường & Sức Khỏe Số</p>
-              </div>
-            </div>
+          <div className="flex items-center justify-between gap-4 py-3">
+            {/* Brand */}
+            <button
+              type="button"
+              onClick={() => setActiveTab("home")}
+              className="flex items-center gap-2.5 shrink-0 cursor-pointer text-left"
+            >
+              <img src="/logo-universal.png?v=2" alt="SafeZone Logo" className="h-9 w-9 sm:h-10 sm:w-10 shrink-0" />
+              <span className="text-[19px] sm:text-[21px] font-black tracking-tight text-slate-900 whitespace-nowrap">
+                SafeZone
+              </span>
+            </button>
 
             {/* Desktop Navigation Tabs */}
-            <nav className="hidden md:flex items-center flex-wrap gap-0.5 lg:gap-1 flex-1 justify-center max-w-5xl mx-1 py-1">
+            <nav className="hidden md:flex items-center gap-1 lg:gap-2 justify-center">
               {[
-                { id: "home", label: "Tổng Quan", icon: Compass },
-                { id: "handbook", label: "Cẩm Nang Số", icon: BookOpen },
+                { id: "home", label: "Trang Chủ", icon: Compass },
+                { id: "chat", label: "Tâm Sự AI", icon: HeartHandshake },
                 { id: "reporting", label: "Báo Cáo Ẩn Danh", icon: Lock },
-                { id: "chat", label: "Tư Vấn AI", icon: HeartHandshake },
-                { id: "counselor", label: "Phòng Tư Vấn Tâm Lý", icon: UserCheck }
+                { id: "handbook", label: "Tự Chữa Lành", icon: BookOpen },
+                { id: "counselor", label: "Giáo Viên", icon: UserCheck }
               ].map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -224,48 +221,41 @@ export default function App() {
                         setInitialTrackingCode("");
                       }
                     }}
-                    className={`flex items-center gap-1 xl:gap-1.5 rounded-lg xl:rounded-xl px-2 py-1.5 lg:px-2.5 lg:py-2 xl:px-3 xl:py-2 text-[14px] lg:text-[15px] xl:text-[16px] font-bold tracking-wide transition cursor-pointer relative ${
+                    className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[14.5px] lg:text-[15px] font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive 
-                        ? "bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 shadow-md shadow-indigo-200/50 text-white border-0 text-white" 
-                        : "text-slate-600 hover:bg-slate-50/60 backdrop-blur-sm hover:text-slate-800"
+                        ? "bg-indigo-600 text-white shadow-xs" 
+                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                     }`}
                     id={`nav_btn_${tab.id}`}
                   >
-                    <Icon size={18} className="shrink-0" />
-                    <span className="leading-tight">{tab.label}</span>
-                    {tab.id === "counselor" && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping absolute top-1 right-2"></span>
-                    )}
+                    <Icon size={17} className="shrink-0" />
+                    <span>{tab.label}</span>
                   </button>
                 );
               })}
             </nav>
 
-            {/* Total items stats badge indicator */}
-            <div className="flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-[15px] shrink-0 py-2">
+            {/* Primary Security Action */}
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={() => {
                   setShowSecurityModal(true);
-                  // Refresh PIN state
                   checkPinStatus();
                 }}
-                className="flex items-center gap-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-2.5 py-1 text-[13px] sm:text-[14px] font-bold border border-indigo-200/60 cursor-pointer transition-all hover:scale-101 shrink-0"
-                title="Cài đặt khóa PIN, Tự hủy & Ngụy trang cứu nạn"
+                className="flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-2 text-[13.5px] sm:text-[14px] font-bold cursor-pointer transition whitespace-nowrap shrink-0"
+                title="Cài đặt Mã PIN riêng tư & Thoát khẩn cấp"
                 id="security_center_btn"
               >
-                <ShieldCheck size={16} className="text-indigo-650 shrink-0" />
-                <span>Bảo Mật</span>
+                <ShieldCheck size={16} className="text-indigo-600 shrink-0" />
+                <span>Mã PIN & Bảo Mật</span>
               </button>
-              <span className="hidden xl:inline-block rounded-full bg-slate-900 px-2.5 py-1 text-[13.5px] xl:text-[15px] font-bold text-slate-200 shrink-0">
-                🟢 {reportsCount} báo cáo hoạt động
-              </span>
             </div>
           </div>
         </div>
       </header>
 
       {/* Main Container Contents */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 overflow-x-hidden">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-6 sm:py-8 sm:px-6 lg:px-8 overflow-x-hidden">
         {activeTab === "home" && (
           <DashboardHome 
             onNavigate={setActiveTab}
@@ -306,28 +296,23 @@ export default function App() {
       </main>
 
       {/* Footer copyright */}
-      <footer className="bg-white border-t border-slate-100 py-6 shrink-0 mt-12" id="global_footer_bar">
-        <div className="max-w-7xl mx-auto px-4 text-center space-y-2">
-          <p className="text-[15px] text-slate-400 font-medium">
-            SafeZone Học Đường © 2026. Công cụ được bảo trợ và mã hóa ẩn danh phi máy chủ vì mục đích sức khỏe tinh thần học sinh THPT.
+      <footer className="bg-white border-t border-slate-100 py-5 shrink-0 mt-10" id="global_footer_bar">
+        <div className="max-w-7xl mx-auto px-4 text-center space-y-1">
+          <p className="text-[14px] text-slate-500 font-medium">
+            SafeZone Học Đường © 2026 · Không gian hỗ trợ tâm lý học đường ẩn danh & bảo mật 100% dành cho học sinh THPT.
           </p>
-          <div className="flex justify-center items-center gap-1.5 text-[15px] text-slate-400">
-            <span>Kiến tạo môi trường số an toàn cùng</span> 
-            <Heart className="text-rose-500 fill-rose-500" size={14} /> 
-            <span>và công nghệ trí tuệ nhân tạo Gemini</span>
-          </div>
         </div>
       </footer>
 
       {/* Bottom Floating Navigation for Mobile screens */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-100 shadow-md py-2 md:hidden" id="mobile_floating_nav">
+      <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 py-1.5 md:hidden" id="mobile_floating_nav">
         <div className="grid grid-cols-5 gap-1 text-center">
           {[
-            { id: "home", label: "Tổng Quan", icon: Compass },
-            { id: "handbook", label: "Cẩm Nang", icon: BookOpen },
+            { id: "home", label: "Trang Chủ", icon: Compass },
+            { id: "chat", label: "Tâm Sự AI", icon: HeartHandshake },
             { id: "reporting", label: "Báo Cáo", icon: Lock },
-            { id: "chat", label: "AI Cố Vấn", icon: HeartHandshake },
-            { id: "counselor", label: "Tư Vấn Tâm Lý", icon: UserCheck }
+            { id: "handbook", label: "Chữa Lành", icon: BookOpen },
+            { id: "counselor", label: "Giáo Viên", icon: UserCheck }
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -341,11 +326,11 @@ export default function App() {
                   }
                 }}
                 className={`flex flex-col items-center justify-center p-1 cursor-pointer transition ${
-                  isActive ? "text-indigo-600 font-extrabold" : "text-slate-400 hover:text-slate-600"
+                  isActive ? "text-indigo-600 font-extrabold" : "text-slate-500 hover:text-slate-800"
                 }`}
               >
-                <Icon size={20} className="sm:size-[22px]" />
-                <span className="text-[12px] sm:text-[14px] mt-0.5 truncate w-full px-0.5">{tab.label}</span>
+                <Icon size={20} />
+                <span className="text-[11.5px] mt-0.5 truncate w-full px-0.5">{tab.label}</span>
               </button>
             );
           })}
@@ -357,11 +342,11 @@ export default function App() {
         onClick={() => {
           handleNavigateToHandbookSection(2);
         }}
-        className="fixed bottom-20 md:bottom-8 right-4 md:right-8 z-[60] bg-rose-600 hover:bg-rose-700 text-white rounded-full p-4 shadow-xl shadow-rose-600/30 flex items-center gap-2 cursor-pointer transition-all hover:scale-105"
-        title="Mình cần trợ giúp ngay (Quy trình PAUSE)"
+        className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-[60] bg-rose-600 hover:bg-rose-700 text-white rounded-full px-4 py-3 shadow-lg shadow-rose-600/25 flex items-center gap-2 cursor-pointer transition-all hover:scale-105"
+        title="Mình đang căng thẳng, cần hít thở & bình tĩnh ngay (Quy trình PAUSE)"
       >
-        <ShieldAlert size={24} />
-        <span className="font-bold hidden md:inline">PAUSE (Hỗ Trợ Ngay)</span>
+        <ShieldAlert size={20} />
+        <span className="font-bold text-[14px] whitespace-nowrap">Cấp cứu cảm xúc (PAUSE)</span>
       </button>
 
       {/* Security Info/Config Modal */}

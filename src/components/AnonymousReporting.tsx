@@ -323,34 +323,28 @@ export default function AnonymousReporting({ onReportCreated, initialTrackingCod
           <div className="lg:col-span-2 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm shadow-indigo-100/30 space-y-6 relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
 
-            <div className="border-b border-slate-100 pb-4 space-y-2.5">
-              <h2 className="text-[21px] font-extrabold text-slate-800 flex items-center gap-2">
-                <ShieldAlert className="text-pink-500 shrink-0" size={20} /> Mở Hồ Sơ Ca Tư Vấn Ẩn Danh (Anonymous Case File)
+            <div className="border-b border-slate-100 pb-4 space-y-1.5">
+              <h2 className="text-[21px] font-extrabold text-slate-900 flex items-center gap-2">
+                <ShieldAlert className="text-rose-600 shrink-0" size={22} /> Gửi Báo Cáo & Nhờ Thầy Cô Hỗ Trợ Ẩn Danh
               </h2>
-              <p className="text-[15px] text-slate-500 leading-relaxed">
-                Nêu rõ cảm xúc và thông tin vụ việc để mở <strong>Ca tư vấn tâm lý bảo mật</strong> và được nhà trường liên hệ trợ giúp ẩn danh kịp thời.
+              <p className="text-[14.5px] text-slate-600 leading-relaxed">
+                Em không cần để lại tên hay số điện thoại. Sau khi gửi, hệ thống sẽ cấp cho em một <strong>Mã số bí mật (SA-XXXX)</strong> để xem phản hồi của Thầy Cô Tổ Tư vấn.
               </p>
-              <div className="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-[12.5px] text-slate-600 leading-relaxed flex items-start gap-2">
-                <BookOpen size={15} className="text-indigo-600 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-indigo-900">Cơ sở khoa học & Pháp lý:</strong> Ứng dụng <em>Hiệu ứng Giải ức chế Trực tuyến Lành tính (Benign Online Disinhibition Effect — Suler, 2004, CyberPsychology & Behavior)</em> giúp học sinh vượt qua nỗi sợ bị trả thù hoặc kỳ thị để lên tiếng phá vỡ <em>Vòng xoáy Im lặng (Noelle-Neumann, 1974; Olweus, 1993)</em>, tuân thủ quy trình bảo mật tham vấn học đường tại <em>Thông tư 31/2017/TT-BGDĐT</em>.
-                </div>
-              </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <label className="block text-[15px] font-bold text-slate-700 uppercase tracking-wider">
-                    Em học tại trường nào? <span className="text-pink-500">*</span>
+                  <label className="block text-[14px] font-bold text-slate-700">
+                    1. Trường của em <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="text"
                     list="anonymous_school_options"
                     value={schoolName}
                     onChange={(e) => setSchoolName(e.target.value)}
-                    placeholder="Chọn từ danh sách hoặc nhập tên trường của em..."
-                    className="w-full rounded-2xl border border-slate-200 p-3 text-[15px] bg-slate-50/60 backdrop-blur-sm text-slate-800 outline-hidden focus:border-indigo-500 focus:bg-white focus:ring-1 focus:ring-indigo-500 transition-all"
+                    placeholder="Chọn hoặc nhập tên trường..."
+                    className="w-full rounded-xl border border-slate-200 p-3 text-[15px] bg-slate-50 text-slate-800 outline-hidden focus:border-indigo-500 focus:bg-white transition-all"
                     required
                   />
                   <datalist id="anonymous_school_options">
@@ -361,13 +355,13 @@ export default function AnonymousReporting({ onReportCreated, initialTrackingCod
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[15px] font-bold text-slate-700 uppercase tracking-wider">
-                    Dạng áp lực gặp phải <span className="text-pink-500">*</span>
+                  <label className="block text-[14px] font-bold text-slate-700">
+                    2. Vấn đề em đang gặp phải <span className="text-rose-500">*</span>
                   </label>
                   <select 
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full rounded-2xl border border-slate-200 p-3 text-[15px] bg-slate-50/60 backdrop-blur-sm text-slate-800 outline-hidden focus:border-indigo-500 focus:bg-white focus:ring-1 focus:ring-indigo-500 transition-all"
+                    className="w-full rounded-xl border border-slate-200 p-3 text-[15px] bg-slate-50 text-slate-800 outline-hidden focus:border-indigo-500 focus:bg-white transition-all"
                   >
                     {categoryOptions.map(opt => (
                       <option key={opt} value={opt}>{opt}</option>
@@ -377,60 +371,60 @@ export default function AnonymousReporting({ onReportCreated, initialTrackingCod
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[15px] font-bold text-slate-700 uppercase tracking-wider">
-                  Tiêu đề tóm vắt ngắn sự kiện <span className="text-pink-500">*</span>
+                <label className="block text-[14px] font-bold text-slate-700">
+                  3. Tóm tắt ngắn gọn sự việc <span className="text-rose-500">*</span>
                 </label>
                 <input 
                   type="text" 
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Ví dụ: Bị cô lập khi chia nhóm học tập môn chuyên và bị dán nhãn đặt điều tiếng xấu" 
-                  className="w-full rounded-2xl border border-slate-200 px-4 py-3 text-[15px] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-hidden bg-gradient-to-br from-indigo-50/40 via-white to-sky-50/40 focus:bg-white transition-all"
+                  placeholder="Ví dụ: Bị lập nhóm chat nói xấu, bị cô lập trong lớp..." 
+                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-[15px] focus:border-indigo-500 outline-hidden bg-slate-50 focus:bg-white transition-all"
                   required
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-[15px] font-bold text-slate-700 uppercase tracking-wider">
-                  Chi tiết nội trình (Ai bạo lực, thời điểm, cảm xúc buồn tủi cụ thể) <span className="text-pink-500">*</span>
+                <label className="block text-[14px] font-bold text-slate-700">
+                  4. Kể chi tiết câu chuyện của em <span className="text-rose-500">*</span>
                 </label>
                 <textarea 
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Thầy cô sẽ đọc và hỗ trợ từng bước một. Đừng sợ hãi, hãy viết rõ để thầy cô thấu hiểu câu chuyện của em..." 
+                  placeholder="Chuyện xảy ra như thế nào, từ bao giờ và em mong muốn Thầy Cô hỗ trợ điều gì..." 
                   rows={4}
-                  className="w-full rounded-2xl border border-slate-200 p-4 text-[15px] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-hidden bg-gradient-to-br from-indigo-50/40 via-white to-sky-50/40 focus:bg-white transition-all"
+                  className="w-full rounded-xl border border-slate-200 p-3.5 text-[15px] focus:border-indigo-500 outline-hidden bg-slate-50 focus:bg-white transition-all"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <label className="block text-[15px] font-bold text-slate-700 uppercase tracking-wider">
-                    Địa bàn xảy ra (Lớp học, Messenger, Group kín, Zalo, v.v.)
+                  <label className="block text-[14px] font-bold text-slate-700">
+                    5. Nơi xảy ra (Không bắt buộc)
                   </label>
                   <input 
                     type="text" 
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    placeholder="Ví dụ: Diễn ra chủ yếu trên nhóm chat ẩn hoặc hành lang sau giờ" 
-                    className="w-full rounded-2xl border border-slate-200 px-4 py-3 text-[15px] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-hidden bg-gradient-to-br from-indigo-50/40 via-white to-sky-50/40 focus:bg-white transition-all"
+                    placeholder="VD: Nhóm Messenger, Facebook, trong lớp..." 
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[14.5px] focus:border-indigo-500 outline-hidden bg-slate-50 focus:bg-white transition-all"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[15px] font-bold text-slate-700 uppercase tracking-wider">
-                    Bằng chứng kèm theo (Link bài viết nói xấu hoặc ảnh/video)
+                  <label className="block text-[14px] font-bold text-slate-700">
+                    6. Bằng chứng / Hình ảnh (Không bắt buộc)
                   </label>
                   <input 
                     type="text" 
                     value={evidenceText}
                     onChange={(e) => setEvidenceText(e.target.value)}
-                    placeholder="Ví dụ: Em đã lưu lại 5 ảnh cap group anti, bôi nhọ..." 
-                    className="w-full rounded-2xl border border-slate-200 px-4 py-3 text-[15px] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-hidden bg-gradient-to-br from-indigo-50/40 via-white to-sky-50/40 focus:bg-white transition-all"
+                    placeholder="Link bài đăng hoặc ghi chú bằng chứng..." 
+                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[14.5px] focus:border-indigo-500 outline-hidden bg-slate-50 focus:bg-white transition-all"
                   />
                   <div className="mt-2">
-                    <label className="inline-flex cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-sky-300 bg-sky-50/50 px-4 py-3 text-[14px] font-semibold text-sky-700 hover:bg-sky-100 transition-colors w-full">
+                    <label className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-indigo-300 bg-indigo-50/50 px-3.5 py-2 text-[13.5px] font-bold text-indigo-700 hover:bg-indigo-100 transition-colors w-full">
                       <input 
                         type="file"
                         multiple
@@ -438,18 +432,18 @@ export default function AnonymousReporting({ onReportCreated, initialTrackingCod
                         className="hidden"
                         onChange={handleFileUpload}
                       />
-                      <span>📎 Đính kèm tệp phương tiện (Ảnh, Video, Ghi âm)</span>
+                      <span>📎 Đính kèm ảnh chụp màn hình / ghi âm</span>
                     </label>
                   </div>
                   {evidenceFiles.length > 0 && (
-                    <div className="mt-3 flex flex-col gap-2">
+                    <div className="mt-2 flex flex-col gap-1.5">
                       {evidenceFiles.map((file, idx) => (
-                        <div key={idx} className="flex items-center justify-between bg-indigo-50 text-indigo-700 rounded-lg px-3 py-2 text-[14px]">
+                        <div key={idx} className="flex items-center justify-between bg-indigo-50 text-indigo-700 rounded-lg px-3 py-1.5 text-[13.5px]">
                           <span className="truncate max-w-[80%] font-medium text-slate-700">{file.name}</span>
                           <button 
                             type="button" 
                             onClick={() => removeEvidenceFile(idx)}
-                            className="text-pink-600 hover:text-pink-800 font-bold"
+                            className="text-rose-600 hover:text-rose-800 font-bold cursor-pointer"
                           >
                             Xóa
                           </button>
@@ -461,7 +455,7 @@ export default function AnonymousReporting({ onReportCreated, initialTrackingCod
               </div>
 
               {submitError && (
-                <div className="p-3.5 rounded-2xl bg-pink-50 text-pink-700 border border-pink-150 text-[15px] font-semibold">
+                <div className="p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-[14.5px] font-semibold">
                   ⚠️ {submitError}
                 </div>
               )}
@@ -469,32 +463,33 @@ export default function AnonymousReporting({ onReportCreated, initialTrackingCod
               <button 
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full rounded-2xl bg-gradient-to-r from-indigo-600 to-pink-500 py-3.5 text-[15px] font-bold text-white hover:opacity-90 disabled:bg-slate-400 cursor-pointer transition uppercase text-center tracking-wider shadow-md shadow-indigo-500/10"
+                className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 py-3.5 text-[15px] font-bold text-white disabled:bg-slate-400 cursor-pointer transition text-center shadow-sm"
               >
-                {isSubmitting ? "🔒 Đang mã hóa gửi đi bảo mật..." : "Gửi Báo Cáo Không Để Lại Dấu Vết"}
+                {isSubmitting ? "🔒 Đang gửi báo cáo ẩn danh..." : "Gửi Báo Cáo Ẩn Danh & Nhận Mã Tra Cứu"}
               </button>
             </form>
           </div>
 
-          <div className="space-y-6">
-            <div className="rounded-3xl border border-indigo-100 bg-white p-6 shadow-sm shadow-indigo-100/30 space-y-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
-                <Lock size={18} />
+          <div className="space-y-4">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                <Lock size={20} />
               </div>
-              <h3 className="font-extrabold text-slate-800 text-[17px]">Kiến trúc Zero-Knowledge xóa dấu vết</h3>
-              <p className="text-[14.5px] text-slate-600 leading-relaxed">
-                Áp dụng nguyên lý <strong>Bằng chứng không tiết lộ (Zero-Knowledge Architecture — Goldwasser, Micali, & Rackoff, 1985)</strong>: Hệ thống lập tức loại bỏ thông tin định danh và phiên kết nối mạng của em ngay khi khởi tạo Ca tư vấn. Không ai — kể cả quản trị viên — biết được danh tính thật hay địa chỉ IP của em.
-              </p>
+              <h3 className="font-extrabold text-slate-900 text-[16.5px]">3 bước hoạt động đơn giản</h3>
+              <ol className="text-[14px] text-slate-600 space-y-2 leading-relaxed list-decimal pl-4">
+                <li><strong>Gửi thông tin:</strong> Điền nội dung sự việc (không cần tên hay tài khoản).</li>
+                <li><strong>Nhận mã SA-XXXX:</strong> Hệ thống cấp riêng cho em 1 mã số bí mật.</li>
+                <li><strong>Nhắn tin 2 chiều:</strong> Dùng mã đó mở tab <em>“Kênh Đàm Thoại Ẩn Danh”</em> để đọc phản hồi và trao đổi thêm với Thầy Cô.</li>
+              </ol>
             </div>
 
-            <div className="rounded-3xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 shadow-md shadow-indigo-200/50 text-white border-0 p-6 space-y-4 relative overflow-hidden">
-              <div className="absolute right-0 bottom-0 translate-y-6 translate-x-6 w-32 h-32 rounded-full bg-indigo-500/10 blur-xl"></div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-white">
+            <div className="rounded-2xl bg-indigo-950 text-white p-5 space-y-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white">
                 <MessageSquare size={18} />
               </div>
-              <h3 className="font-extrabold text-[17px]">Tham vấn 2 chiều qua Mã Ca (Case Code)</h3>
-              <p className="text-[14.5px] text-slate-200 leading-relaxed">
-                Mỗi báo cáo tạo ra một <strong>Hồ sơ Ca tư vấn (Case File)</strong> gắn với mã định danh ngẫu nhiên <code className="bg-white/15 px-1.5 py-0.5 rounded font-mono">SA-XXXX</code>. Thầy cô Tổ Tư vấn Tâm lý phản hồi hoặc trao đổi hướng giải quyết, em sẽ đọc và nhắn tin lại ngay lập tức mà hoàn toàn ẩn danh <em>(Suler, 2004; Thông tư 31/2017/TT-BGDĐT)</em>.
+              <h3 className="font-extrabold text-[16px]">Cam kết bảo mật 100%</h3>
+              <p className="text-[13.5px] text-indigo-200 leading-relaxed">
+                Hệ thống không thu thập danh tính, số điện thoại hay địa chỉ IP của học sinh. Chỉ Thầy Cô Tổ Tư vấn Tâm lý thuộc đúng trường của em mới tiếp nhận hồ sơ để bảo vệ em.
               </p>
             </div>
           </div>

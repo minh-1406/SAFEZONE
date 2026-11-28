@@ -34,7 +34,7 @@ interface PsychologicalHandbookProps {
   initialSection?: number;
 }
 
-export default function PsychologicalHandbook({ initialSection = 0 }: PsychologicalHandbookProps) {
+export default function PsychologicalHandbook({ initialSection = 2 }: PsychologicalHandbookProps) {
   const [activeSection, setActiveSection] = useState<number>(initialSection);
 
   useEffect(() => {
@@ -500,20 +500,22 @@ export default function PsychologicalHandbook({ initialSection = 0 }: Psychologi
 
 
   const sections = [
-    { id: 0, title: "1. Nhận Diện & Chỉ Số Cô Lập", icon: HelpCircle },
-    { id: 1, title: "2. Thang Đo Sợ Bỏ Lỡ (State-FoMO)", icon: Activity },
-    { id: 2, title: "3. PAUSE & Luyện Thở Phục Hồi", icon: BookOpen },
-    { id: 3, title: "4. Sân Luyện Tâm Lý (CBT Journal)", icon: PenTool },
-    { id: 4, title: "5. Digital Peer Mentors & Hỗ Trợ", icon: Users }
+    { id: 2, title: "1. Cấp Cứu Cảm Xúc & Luyện Thở (PAUSE)", icon: BookOpen },
+    { id: 3, title: "2. Nhật Ký Giải Tỏa Suy Nghĩ (CBT)", icon: PenTool },
+    { id: 0, title: "3. Trắc Nghiệm Bị Cô Lập Ngầm", icon: HelpCircle },
+    { id: 1, title: "4. Trắc Nghiệm Sợ Bỏ Lỡ (FOMO)", icon: Activity },
+    { id: 4, title: "5. Danh Bạ Hỗ Trợ & Peer Mentors", icon: Users }
   ];
 
   return (
     <div className="grid grid-cols-1 gap-8 md:grid-cols-4" id="psy_handbook_root">
-      {/* Sidebar Sidebar */}
+      {/* Sidebar */}
       <div className="md:col-span-1 space-y-3">
-        <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-md shadow-indigo-100/50" id="handbook_sidebar_tabs">
-          <span className="block text-[15px] font-bold uppercase tracking-wider text-slate-400 mb-3 px-2">Bộ Cẩm Nang Số</span>
-          <nav className="space-y-1">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs" id="handbook_sidebar_tabs">
+          <span className="block text-[13px] font-extrabold uppercase tracking-wider text-slate-400 mb-3 px-2">
+            Chọn công cụ tự chữa lành
+          </span>
+          <nav className="space-y-1.5">
             {sections.map(s => {
               const Icon = s.icon;
               const isActive = activeSection === s.id;
@@ -521,15 +523,15 @@ export default function PsychologicalHandbook({ initialSection = 0 }: Psychologi
                 <button
                   key={s.id}
                   onClick={() => setActiveSection(s.id)}
-                  className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-[17px] font-semibold transition cursor-pointer ${
+                  className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left text-[15px] font-bold transition cursor-pointer ${
                     isActive 
-                      ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/10" 
-                      : "text-slate-600 hover:bg-slate-50/60 backdrop-blur-sm hover:text-slate-800"
+                      ? "bg-indigo-600 text-white shadow-xs" 
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                   id={`btn_handbook_tab_${s.id}`}
                 >
-                  <Icon size={22} />
-                  <span>{s.title}</span>
+                  <Icon size={20} className="shrink-0" />
+                  <span className="leading-snug">{s.title}</span>
                 </button>
               );
             })}
@@ -537,11 +539,10 @@ export default function PsychologicalHandbook({ initialSection = 0 }: Psychologi
         </div>
 
         {/* Supportive banner card */}
-        <div className="rounded-2xl bg-linear-to-b from-indigo-900 to-indigo-950 p-5 text-white space-y-3">
-          <Heart className="text-pink-300 animate-pulse fill-pink-300" size={24} />
-          <h4 className="font-bold text-[17px]">Góc Sức Khỏe Số</h4>
-          <p className="text-[14px] text-indigo-200 leading-relaxed">
-            Chương trình được biên khảo theo đề án &ldquo;Digital Wellness for Teens&rdquo; giúp bảo vệ sức khỏe tâm thần lứa tuổi học đường trong thế kỷ số hóa.
+        <div className="rounded-2xl bg-indigo-950 p-5 text-white space-y-2">
+          <h4 className="font-bold text-[15.5px]">Mẹo sử dụng nhanh</h4>
+          <p className="text-[13.5px] text-indigo-200 leading-relaxed">
+            Nếu em đang căng thẳng, hãy bắt đầu ở mục <strong>1. Cấp cứu cảm xúc & Luyện thở</strong> hoặc mục <strong>2. Nhật ký giải tỏa</strong>.
           </p>
         </div>
       </div>
